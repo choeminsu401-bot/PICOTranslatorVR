@@ -11,19 +11,20 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    env:
+      JAVA_HOME: ${{ vars.JAVA_HOME_17_X64 }}
+
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Install Java
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Install Android SDK packages
+      - name: Check Java
         run: |
-          yes | sdkmanager --licenses
+          echo "JAVA_HOME=$JAVA_HOME"
+          java -version
+
+      - name: Install Android SDK
+        run: |
           sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
